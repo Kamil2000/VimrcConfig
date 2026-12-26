@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ; basic settings
 ; to load copy file to ~/.emacs or ~/.emacs.el
 ; or use (load-file "path") to load this file in ~/.emacs.el
@@ -7,10 +8,15 @@
 (tool-bar-mode 0)
 ; (menu-bar-mode 0)
 
+(add-to-list 'auto-mode-alist
+             '("CMakeLists\\.txt\\'" . cmake-ts-mode))
+
 (add-hook 'prog-mode-hook
 	  (lambda ()
 	    (display-line-numbers-mode)
-	    (electric-pair-local-mode)))
+	    (electric-pair-local-mode)
+	    (font-lock-mode 1)
+        (font-lock-update)))
 
 (add-hook 'text-mode-hook
 	  (lambda ()
@@ -24,8 +30,9 @@
 (setq c-set-style "k&r")
 (setq c-basic-offset 4)
 
-(require 'tab-line)
-(global-tab-line-mode t)
+;(require 'tab-line)
+;(global-tab-line-mode nil)
+(global-set-key (kbd "C-c b") #'bs-show)
 
 (require 'tab-bar)
 (tab-bar-mode t)
@@ -80,6 +87,9 @@
   (mapc #'package-install package-selected-packages))
 
 ; ===========================================
+
+(with-eval-after-load 'project
+  (setq project-find-functions nil))
 
 (require 'treemacs) 
 (treemacs-indent-guide-mode t)
