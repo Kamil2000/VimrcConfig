@@ -3,6 +3,8 @@
 ; to load copy file to ~/.emacs or ~/.emacs.el
 ; or use (load-file "path") to load this file in ~/.emacs.el
 
+(prefer-coding-system 'utf-8-unix)
+
 (load-theme 'wombat t)
 (setq inhibit-startup-screen t)
 (tool-bar-mode 0)
