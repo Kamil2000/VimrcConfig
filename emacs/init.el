@@ -93,10 +93,11 @@
 (with-eval-after-load 'project
   (setq project-find-functions nil))
 
+
 (require 'treemacs) 
 (treemacs-indent-guide-mode t)
-(global-set-key (kbd "C-c P") 'treemacs-add-and-display-current-project-exclusively)
-(global-set-key (kbd "C-c p") 'treemacs)
+(global-set-key (kbd "C-c T") 'treemacs-add-and-display-current-project-exclusively)
+(global-set-key (kbd "C-c t") 'treemacs)
 (treemacs-project-follow-mode t)
 
 (require 'company)
@@ -106,6 +107,10 @@
 (add-hook 'c-mode-hook 'company)
 (add-hook 'c++-mode-hook 'company)
 (add-hook 'python-mode-hook 'company)
+(setq company-frontends
+  '(company-pseudo-tooltip-frontend
+    company-echo-metadata-frontend))
+
 (setq company-minimum-prefix-length 1) ; use only when idle dealy disables automatic mode
 (setq company-idle-delay nil) ; disable automatic company
 
